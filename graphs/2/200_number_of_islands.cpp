@@ -44,35 +44,41 @@ public:
 
 /*
 DFS
-time: o(mn), space: o(mn)
+time complexity: o(mn)
+space complexity: o(mn)
 */
 class Solution {
 public:
-    int rows, cols;
-    void dfs(int r, int c, vector<vector<char>>& grid){
-        if (r < 0 || c < 0 || r >= rows || c >= cols || grid[r][c] == '0')
-            return; 
-        
-        grid[r][c] = '0';
+    bool isSafe(int& r, int& c, int& n, int& m){
+        return (r >= 0 && r < n && c >= 0 && c < m);
+    }
 
-        dfs(r+1, c, grid);
-        dfs(r, c+1, grid);
-        dfs(r-1, c, grid);
-        dfs(r, c-1, grid);
+    void dfs(vector<vector<char>>& grid, int& n, int& m, int r, int c, vector<vector<bool>>& visited){
+        visited[r][c] = true;
+        vector<vector<int>> dir = {{r-1,c}, {r+1,c}, {r,c-1}, {r,c+1}};
+        for(auto direction : dir){
+            int new_r = direction[0];
+            int new_c = direction[1];
+
+            if(isSafe(new_r, new_c, n, m) && grid[new_r][new_c] == '1' && !visited[new_r][new_c]){
+                dfs(grid, n, m, new_r, new_c, visited);
+            }
+        }
     }
 
     int numIslands(vector<vector<char>>& grid) {
-        rows = grid.size();
-        cols = grid[0].size();
-        int islands = 0;
-        for(int r = 0; r < rows; r++){
-            for(int c = 0; c < cols; c++){
-                if (grid[r][c] == '1'){
-                    dfs(r, c, grid);
-                    islands += 1;
+        int n = grid.size();
+        int m = grid[0].size();
+        vector<vector<bool>> visited(n, vector<bool>(m, false));
+        int noOfIslands = 0;
+        for(int r = 0; r < n; r++){
+            for(int c = 0; c < m; c++){
+                if(grid[r][c] == '1' && !visited[r][c]){
+                    noOfIslands++;
+                    dfs(grid, n, m, r, c, visited);
                 }
             }
         }
-        return islands;
+        return noOfIslands;
     }
 };
