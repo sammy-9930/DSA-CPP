@@ -6,22 +6,21 @@ Space complexity : O(n)
 class Solution {
 public:
     vector<int> maxSlidingWindow(vector<int>& nums, int k) {
-        vector<int> res;
         int n = nums.size();
+        vector<int> res;
         for(int i = 0; i <= n-k; i++){
-            int curMax = nums[i];
-            int j = i;
-            int tmp = k;
-            while(tmp){
-                if(nums[j] > curMax){
-                    curMax = nums[j];
+            int max = nums[i];
+            for(int j = i; j < i+k; j++){
+                if(nums[j] > max){
+                    max = nums[j];
                 }
-                tmp--;
-                j++;
             }
-            res.push_back(curMax);
+            res.push_back(max);
         }
         return res;
     }
 };
+
+
+
 
