@@ -29,3 +29,38 @@ public:
         return res;
     }
 };
+
+/*
+BFS
+Time complexity : 
+Space complexity : 
+*/
+class Solution {
+public:
+    vector<int> numsSameConsecDiff(int n, int k) {
+        vector<int> res;
+        queue<int> q;
+        for(int i=1; i<=9; i++){
+            q.push(i);
+
+            while(!q.empty()){
+                int curr = q.front();
+                q.pop();
+
+                if(to_string(curr).size() == n){
+                    res.push_back(curr);
+                    continue;
+                }
+
+                int lastDigitFromCurr = curr % 10;
+                if(lastDigitFromCurr + k <= 9){
+                    q.push(curr * 10 + lastDigitFromCurr + k);
+                }
+                if(k != 0 && lastDigitFromCurr - k >= 0){
+                    q.push(curr * 10 + lastDigitFromCurr - k);
+                }
+            }
+        }
+        return res;
+    }
+};
