@@ -41,3 +41,39 @@ public:
         return maxSum;
     }
 };
+
+// Code to print the subarray 
+class Solution {
+public:
+    int maxSubArray(vector<int>& nums) {
+        int maxSum = INT_MIN;
+        int curSum = 0;
+
+        int startIdx = 0;
+        int endIdx = 0;
+        int tempStart = 0;
+
+        for(int i = 0; i < nums.size(); i++){
+            if(curSum == 0) {
+                tempStart = i;
+            }
+
+            curSum += nums[i];
+
+            if(curSum > maxSum){
+                maxSum = curSum;
+                startIdx = tempStart;
+                endIdx = i;
+            }
+
+            if(curSum < 0){
+                curSum = 0;
+            }
+        }
+        
+        for(int i = startIdx; i <= endIdx; i++) {
+            cout << nums[i] << " ";
+        }
+        return maxSum;
+    }
+};
