@@ -26,9 +26,6 @@ public:
     }
 };
 
-
-
-
 /*
 Optimized
 Time complexity - O(n)
@@ -67,3 +64,31 @@ public:
     }
 };
 
+/*
+Two pointer optimization without extra space 
+Time complexity - O(n)
+Space complexity - O(1)
+*/
+class Solution {
+public:
+    int trap(vector<int>& height) {
+        int totalVolume = 0;
+        int left = 0;
+        int right = height.size()-1;
+        int leftMax = height[left];
+        int rightMax = height[right];
+        while(left < right){
+            if(leftMax <= rightMax){
+                left++;
+                leftMax = max(leftMax, height[left]);
+                totalVolume += leftMax - height[left];
+            }
+            else{
+                right--;
+                rightMax = max(rightMax, height[right]);
+                totalVolume += rightMax - height[right];
+            }
+        }
+        return totalVolume;
+    }
+};
